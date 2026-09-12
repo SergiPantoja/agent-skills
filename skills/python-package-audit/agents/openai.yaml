@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Package Audit"
+  short_description: "Evidence-driven audit for Python packages"
+  default_prompt: "Use $python-package-audit to audit this Python package and produce a prioritized, evidence-backed report."
