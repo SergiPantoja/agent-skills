@@ -5,6 +5,9 @@ Personal collection of reusable Agent Skills and tools for software engineering 
 ## Skills
 
 - [`python-package-audit`](./skills/python-package-audit/SKILL.md): Audit Python packages for correctness, API design, testing, typing, packaging, compatibility, documentation, CI, performance, and release readiness.
+- [`writing-session-handoffs`](./skills/writing-session-handoffs/SKILL.md): Write a paste-ready handoff prompt that brings a fresh agent session up to speed, carrying only what it cannot load on its own or would get wrong.
+- [`mutation-testing`](./skills/mutation-testing/SKILL.md): Check whether a test suite would catch real bugs by running it against small deliberate faults, including a blind round written by a subagent that never sees the tests, and add tests only for real gaps.
+- [`tdd-with-mutation-testing`](./skills/tdd-with-mutation-testing/SKILL.md): Build a feature or bug fix test first, check the result against real data, and finish with a mutation round that proves the tests would catch real bugs.
 
 ## Other Useful Skills
 
@@ -33,3 +36,7 @@ A curated list of skills I've found useful, interesting, or worth keeping around
 ### Code Quality & Tooling
 
 - [`anti-slop (TS/JS)`](https://github.com/dmmulroy/anti-slop): Opinionated Oxlint rules and an installation skill for catching low-evidence TypeScript and JavaScript patterns, particularly unsafe type assertions, unnecessary widening, and weak boundary handling.
+
+### Content & Media
+
+- [`brag`](https://github.com/latent-spaces/brag): Turn a project into a short, polished launch video with project-specific storytelling, motion, music, and share copy.

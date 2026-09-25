@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing Session Handoffs"
+  short_description: "Paste-ready handoff prompt for a fresh session"
+  default_prompt: "Use $writing-session-handoffs to write a handoff prompt so a fresh session can continue this work."

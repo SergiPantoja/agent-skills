@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mutation Testing"
+  short_description: "Check whether tests would catch real bugs"
+  default_prompt: "Use $mutation-testing to check whether the tests for this change would catch real bugs, and close the gaps it finds."

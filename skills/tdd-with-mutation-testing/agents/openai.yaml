@@ -1,0 +1,4 @@
+interface:
+  display_name: "TDD with Mutation Testing"
+  short_description: "Test-first changes, then prove the tests catch bugs"
+  default_prompt: "Use $tdd-with-mutation-testing to implement this change test first and finish with a mutation round."
