@@ -52,6 +52,10 @@ A curated list of skills I've found useful, interesting, or worth keeping around
 
 - [`brag`](https://github.com/latent-spaces/brag): Turn a project into a short, polished launch video with project-specific storytelling, motion, music, and share copy.
 
+### Startup & Product
+
+- [`founder`](https://github.com/emotixco/claude-skills-founder): Claude Code plugin with 13 skills for startup founders: idea validation, product brief, competitor matrix, personas, customer interview scripts (The Mom Test), MVP scope, pricing, go-to-market, landing page copy, onboarding emails, pitch deck outline, fundraise prep, and stage metrics. Skills share a `founder/` folder, so each one reuses what earlier ones found. Facts about the outside world come with source links or are marked as estimates, and your own metrics, customers and quotes are never invented. Install it as a whole plugin: every skill reads a shared conventions file through the plugin's path.
+
 ## Workflows
 
 How the skills above combine. Each workflow lists its skills in the order they come into play.
