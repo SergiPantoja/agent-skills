@@ -10,6 +10,9 @@
   build on the simpler base.
 - No speculative code: no options, hooks, layers or validators for needs nobody has shown.
 
+- Before changing code that has no tests, or whose tests would not catch the change, pin its
+  current behavior first. Use the `characterization-testing` skill if installed.
+
 ## Fit in
 
 - Read the surrounding code before writing. Match its naming, structure, error handling, test

@@ -1,6 +1,6 @@
 ---
 name: mutation-testing
-description: Measures whether a test suite would catch real bugs by applying small deliberate faults (mutants) to a scratch copy of the code, one at a time, and running the tests against each. Runs a test-aware round, then a blind round in which a subagent that never sees the tests writes the mutants, triages every survivor as equivalent, cosmetic, unproductive, a gap or undecided, adds tests only for real gaps, and then consolidates the tests it added. Use after implementing or changing code that has tests, when new tests passed on their first run, before declaring tested work done, or when asked whether the tests are good enough.
+description: Measures whether a test suite would catch real bugs by applying small deliberate faults (mutants) to a scratch copy of the code, one at a time, and running the tests against each. Sizes the round to the change, runs a test-aware round and, for new or high-stakes logic, a blind round in which a subagent that never sees the tests writes the mutants, triages every survivor as equivalent, cosmetic, unproductive, a gap or undecided, adds tests only for real gaps, and then consolidates the tests it added. Use after implementing or changing code that has tests, when new tests passed on their first run, before declaring tested work done, or when asked whether the tests are good enough.
 ---
 
 # Mutation testing
@@ -29,13 +29,13 @@ Copy this checklist into your response and tick it off as you go:
 
 ```
 Mutation round:
-- [ ] 1. Scope: target files and the behaviours they promise
+- [ ] 1. Scope: target files, the behaviours they promise, and the size of the round
 - [ ] 2. Runner config and a green baseline
 - [ ] 3. Test-aware round (you)
-- [ ] 4. Blind round (subagent, never sees the tests)
+- [ ] 4. Blind round (subagent, never sees the tests), if the size calls for one
 - [ ] 5. Triage every survivor
 - [ ] 6. Close each gap with a test that fails against its mutant
-- [ ] 7. Repeat the blind round until no gap survives, at most three rounds
+- [ ] 7. Repeat the blind round until no gap survives, within the size's limit
 - [ ] 8. Consolidate the tests the rounds added
 - [ ] 9. Report
 ```
@@ -48,6 +48,19 @@ the codebase alone: whole-codebase rounds drown the signal.
 Write the promises, one line each: the invariants, edge cases and error paths this code must
 honour. Take them from the spec, the issue or the design notes, never from the tests. Both
 rounds use this list.
+
+Size the round to the change. A full round costs a subagent and several suite runs per
+mutant, which a one-line fix does not repay.
+
+| Size | The change | Rounds |
+|---|---|---|
+| None | Changes no behaviour: renames, formatting, comments, docs, or a change a type or compile check fully covers | No round. Say so, and why, in the report. |
+| Small | A fix or change inside one function or a few lines of logic, off the high-stakes paths below | Test-aware round only, 2 to 8 mutants: one per new or changed test and one per promise |
+| Standard | New logic, a new feature, several functions, or any change to parsing, calculations or state transitions | Test-aware round, then one blind round. A second blind round only if the first found a gap. |
+| High stakes | Money, permissions or authentication, data loss or migrations, security boundaries, concurrency, or anything hard to undo once shipped | Test-aware round, then blind rounds until one finds no gap, at most three |
+
+Between two sizes, pick the larger. When the user asks for mutation testing by name, use at
+least Standard. The user can ask for any other size. Record the size and the reason for it.
 
 Budget 10 to 30 mutants per round for a feature-sized change, at most two per line, spread in
 proportion to how much decision-making each file holds, not its line count. The budget is a
@@ -128,7 +141,7 @@ asserting nothing specific. Look at it.
 This round is biased by construction, because the author of the tests picks the mutants. It
 shows the tests are sensitive. It cannot show they are complete. Step 4 does that.
 
-### 4. Blind round (subagent)
+### 4. Blind round (subagent, Standard and High stakes)
 
 You cannot find what you forgot to test. A subagent that has never seen the tests can. Build
 the blindness into what it is given rather than relying on an instruction:
@@ -219,8 +232,9 @@ The mutant is the red step. A new test that passes against the mutant has not cl
 ### 7. Repeat
 
 Spawn a fresh subagent for each blind round and pass it the summaries of every mutant tried so
-far. Stop when a round produces no gap, or after three rounds. Unproductive survivors do not
-count as gaps. The aim is a suite that catches plausible faults, not a perfect score.
+far. Stop when a round produces no gap, or at the limit for the size from step 1: one extra
+blind round for Standard, three blind rounds in total for High stakes. Unproductive survivors do
+not count as gaps. The aim is a suite that catches plausible faults, not a perfect score.
 Equivalent mutants make 100% unreachable in general, and a reviewer asked to find gaps will
 always report some.
 
@@ -243,6 +257,7 @@ Before reporting, read the tests the rounds added as a set.
 
 ```
 Mutation testing: <scope>
+Size: standard (new discount calculation across two functions)
 round        mutants  valid  detected  survived (equivalent / cosmetic / unproductive / gap / undecided)
 test-aware        12     12        12         0
 blind 1           20     19        16         3 (1 / 0 / 1 / 1 / 0)

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Characterization Testing"
+  short_description: "Pin current behavior of legacy code before changing it"
+  default_prompt: "Use $characterization-testing to put this existing code under test before we change it."

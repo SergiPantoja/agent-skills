@@ -1,6 +1,6 @@
 ---
 name: tdd-with-mutation-testing
-description: Builds a feature or bug fix test first, then proves the tests would catch real bugs. Verifies the facts the code depends on, writes a test list from the requirements, turns each item into a test that fails on its assertion, implements the minimum to pass, refactors on green, checks the result against real data, and finishes with a mutation round in which a blind subagent writes mutants from the source alone, closing only real gaps and then consolidating the tests the round added. Use when implementing a feature, fixing a bug or changing behaviour in code that has, or should have, automated tests.
+description: Builds a feature or bug fix test first, then proves the tests would catch real bugs. Verifies the facts the code depends on, writes a test list from the requirements, turns each item into a test that fails on its assertion, implements the minimum to pass, refactors on green, checks the result against real data, and finishes with a mutation round sized to the change, a small fix gets a quick test-aware round, while new or high-stakes logic adds blind rounds in which a subagent writes mutants from the source alone. Closes only real gaps, then consolidates the tests the round added. Use when implementing a feature, fixing a bug or changing behaviour in code that has, or should have, automated tests.
 ---
 
 # TDD with mutation testing
@@ -50,7 +50,8 @@ Feature: <name>
 - [ ] 2. Fixtures designed to expose wrong answers, arithmetic checked independently
 - [ ] 3-5. For each item: red on an assertion, green, refactor
 - [ ] 6. Result checked against real inputs with an independent recount
-- [ ] 7. Mutation round: test-aware, then blind (subagent), gaps closed, added tests consolidated
+- [ ] 7. Mutation round sized to the change: test-aware, then blind (subagent) if the size calls
+       for it, gaps closed, added tests consolidated
 - [ ] 8. Report with evidence
 ```
 
@@ -133,7 +134,20 @@ Rules for the round:
 - A survivor is information, not a failure. Triage it before writing anything.
 - Never weaken, skip or delete a test to improve a round.
 
-**7a. Scope.** Mutate the changed code and the code whose behaviour it affects. Reuse the test
+**7a. Size and scope.** Size the round to the change first. A full round costs a subagent and
+several suite runs per mutant, which a one-line fix does not repay.
+
+| Size | The change | Rounds |
+|---|---|---|
+| None | Changes no behaviour: renames, formatting, comments, docs, or a change a type or compile check fully covers | No round. Say so, and why, in the report. |
+| Small | A fix or change inside one function or a few lines of logic, off the high-stakes paths below | Test-aware round only (7c), 2 to 8 mutants: one per new or changed test and one per promise |
+| Standard | New logic, a new feature, several functions, or any change to parsing, calculations or state transitions | Test-aware round, then one blind round. A second blind round only if the first found a gap. |
+| High stakes | Money, permissions or authentication, data loss or migrations, security boundaries, concurrency, or anything hard to undo once shipped | Test-aware round, then blind rounds until one finds no gap, at most three |
+
+Between two sizes, pick the larger. The user can ask for any other size. Record the size and
+the reason for it.
+
+Mutate the changed code and the code whose behaviour it affects. Reuse the test
 list's promises as the targets. Budget 10 to 30 mutants per round, at most two per line,
 spread in proportion to how much decision-making each file holds, not its line count. The
 budget is a ceiling, not a target. A round that must reach a number fills the rest with faults
@@ -221,7 +235,7 @@ is the intended one, since the results name it. A test nothing can break, or tha
 fails along with everything else, may assert nothing specific. This round is biased, because the tests' author picks the mutants. It shows the tests
 are sensitive, not that they are complete.
 
-**7d. Blind round (subagent).** You cannot find what you forgot to test. A subagent that never
+**7d. Blind round (subagent, Standard and High stakes).** You cannot find what you forgot to test. A subagent that never
 saw the tests can. Build the blindness into its inputs:
 
 1. Copy the target files, whatever they import, and the spec or design notes into a new
@@ -297,7 +311,8 @@ Run it against the real code and watch it pass. Rerun the whole list, since the 
 other survivors. The mutant is the red step: a test that passes against it closed nothing.
 
 **7g. Repeat** with a fresh subagent per round, passing summaries of every mutant tried so
-far. Stop when a round yields no gap, or after three rounds. Unproductive survivors do not
+far. Stop when a round yields no gap, or at the limit for the size from 7a: one extra blind
+round for Standard, three blind rounds in total for High stakes. Unproductive survivors do not
 count as gaps. A reviewer asked to find gaps will always report some, and equivalent mutants
 make 100% unreachable, so triage instead of chasing the score.
 
@@ -321,6 +336,7 @@ unverified, and the mutation table:
 
 ```
 Mutation testing: <scope>
+Size: standard (new discount calculation across two functions)
 round        mutants  valid  detected  survived (equivalent / cosmetic / unproductive / gap / undecided)
 test-aware        12     12        12         0
 blind 1           20     19        16         3 (1 / 0 / 1 / 1 / 0)
@@ -361,6 +377,7 @@ since Read can open any path.
 | "This survivor is probably equivalent." | Write down why no input distinguishes them, or write the test. |
 | "A quick assert on internals will kill it." | A test coupled to the implementation is worse than the survivor. |
 | "Every surviving mutant needs a test." | Only gaps do. An unproductive survivor gets a written reason, not a test. |
+| "It's a small fix, skip the mutation round." | Size it (7a). Only a change with no behaviour skips the round. A small fix still gets the test-aware round. |
 | "More mutants make a better round." | Past the decisions in the code, the extra mutants are padding, and each survivor asks for a test. |
 
 ## Background

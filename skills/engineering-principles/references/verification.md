@@ -23,7 +23,9 @@
   - an assertion that restates a constant or a config default
   - an assertion on data the test built itself, with the code under test never run
 - Expected values come from outside the code: the spec, a hand calculation, an independent
-  script. Never run the code and paste its output into the assertion.
+  script. Never run the code and paste its output into the assertion. The one exception is a
+  characterization test, which pins what existing code does now before you change it. Use the
+  `characterization-testing` skill if installed, and label those tests as pinned behavior.
 - Watch a new test fail for the right reason before trusting that it passes.
 - Mock only what you cannot run locally: external services, time, randomness. Do not mock
   your own code to make a test easier to write.
