@@ -51,3 +51,50 @@ A curated list of skills I've found useful, interesting, or worth keeping around
 ### Content & Media
 
 - [`brag`](https://github.com/latent-spaces/brag): Turn a project into a short, polished launch video with project-specific storytelling, motion, music, and share copy.
+
+## Workflows
+
+How the skills above combine. Each workflow lists its skills in the order they come into play.
+
+### Default stack for any project
+
+The loop every code change goes through.
+
+- **Always on:** `engineering-principles`, plus `library-principles` when the project is a package, and `writing-session-handoffs` when work spans sessions.
+- **Behavior changes:** `tdd-with-mutation-testing`, with the mutation round sized to the change.
+- **Changing untested code:** `characterization-testing` first, to pin what the code does now.
+- **TypeScript and JavaScript:** `typescript-best-practices` and `anti-slop (TS/JS)`.
+- **Before merging a risky change:** `blast-radius`.
+- **Comments, PR descriptions and commit messages:** `antislop-code`, `technical-writing (pstack)` and `unslop`.
+
+Not covered yet: understanding unfamiliar code before changing it. pstack's `how` and `why` do this, but need adapting outside Cursor.
+
+### Tests on existing code
+
+1. `characterization-testing` for code with no tests: pin its current behavior.
+2. `principle-test-behavior-not-implementation` for existing tests: drop or fix the ones that can never fail.
+3. `mutation-testing` to measure what the tests actually catch.
+4. Close the gaps it finds, following its triage.
+
+### Web or app feature
+
+1. `frontend-design` or `ui-ux-pro-max` for visual direction, with `anti-slop` as a filter for what not to do.
+2. The default stack for the logic.
+3. `create-verification-skill` once per project. After that, run the generated `verify-<app>` skill after each change, and `maintain-verification-skill` periodically.
+
+Outside Cursor, change the `.cursor/skills/` path in both verification skills first.
+
+### Long or multi-session work
+
+1. Plan with the "Order the work" section of `engineering-principles`, or your agent's plan mode: small units that each end in a state you can verify.
+2. Build each unit with the default stack.
+3. `writing-session-handoffs` between sessions.
+4. `devlog` at the end, if you want to write it up.
+
+### Writing and publishing
+
+- **Project docs** (READMEs, how-tos, reference, explanation): `technical-writing (pstack)`.
+- **Blog posts:** `sentry-blog-writing-guide` or `technical-writing`. To start from your coding sessions, draft with `devlog`, then rewrite it with the Sentry guide: tell it to narrate as you instead of the agent, and to ignore the Sentry branding.
+- **Website copy:** `content-and-copy` with `brand-voice`.
+- **Final pass on any prose:** `unslop` or `antislop-copywriting`.
+- **Launch:** `brag`.
