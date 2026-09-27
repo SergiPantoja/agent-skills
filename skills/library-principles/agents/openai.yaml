@@ -1,0 +1,4 @@
+interface:
+  display_name: "Library Principles"
+  short_description: "Public API, compatibility and release rules for packages"
+  default_prompt: "Use $library-principles and $engineering-principles while changing this package."

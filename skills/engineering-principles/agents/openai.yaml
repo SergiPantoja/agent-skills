@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Principles"
+  short_description: "General rules for designing, changing and verifying code"
+  default_prompt: "Use $engineering-principles while making this change, and read the groups that apply."
