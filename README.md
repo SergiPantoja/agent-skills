@@ -11,6 +11,7 @@ Personal collection of reusable Agent Skills and tools for software engineering 
 - [`characterization-testing`](./skills/characterization-testing/SKILL.md): Put untested existing code under test before changing it: find a seam, control time, randomness and I/O, pin what the code does now, triage every surprising result as a bug, a contract or undecided, and show exactly which behaviors the change moved.
 - [`engineering-principles`](./skills/engineering-principles/SKILL.md): General principles for writing and changing code in any project, grouped by when they apply: design, changing code, debugging and performance, security, verification, and improving how you work. Routes to `library-principles` when the project is a package.
 - [`library-principles`](./skills/library-principles/SKILL.md): Add-on to `engineering-principles` for packages and libraries: the public API as a contract, versioning and deprecation, dependency ranges, and checking the published artifact, with specifics for Python and JavaScript/TypeScript.
+- [`design-md`](./skills/design-md/SKILL.md): Build a project's DESIGN.md by interviewing the owner instead of inventing it: their own references and words first, then real human-made sites to react to, forced choices, and a rendered palette and type specimen with contrast checks. Writes only what the owner chose and marks the rest `TODO(owner)`. Works best alongside `anti-slop` and `frontend-design`, whose rules it cites.
 
 ## Other Useful Skills
 
@@ -82,9 +83,10 @@ Not covered yet: understanding unfamiliar code before changing it. pstack's `how
 
 ### Web or app feature
 
-1. `frontend-design` or `ui-ux-pro-max` for visual direction, with `anti-slop` as a filter for what not to do.
-2. The default stack for the logic.
-3. `create-verification-skill` once per project. After that, run the generated `verify-<app>` skill after each change, and `maintain-verification-skill` periodically.
+1. `design-md` once per project, before any UI work: interview the owner for the visual direction and write it to DESIGN.md. Run it again when the direction changes.
+2. `frontend-design` or `ui-ux-pro-max` to build the UI from DESIGN.md, with `anti-slop` as a filter for what not to do.
+3. The default stack for the logic.
+4. `create-verification-skill` once per project. After that, run the generated `verify-<app>` skill after each change, and `maintain-verification-skill` periodically.
 
 Outside Cursor, change the `.cursor/skills/` path in both verification skills first.
 
