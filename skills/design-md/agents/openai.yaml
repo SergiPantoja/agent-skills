@@ -1,0 +1,4 @@
+interface:
+  display_name: "DESIGN.md Interview"
+  short_description: "Build DESIGN.md from the owner's taste, not defaults"
+  default_prompt: "Use $design-md to interview me and write this project's DESIGN.md."
