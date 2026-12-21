@@ -1,6 +1,10 @@
 # Agent Skills
 
-Personal collection of reusable Agent Skills and tools for software engineering workflows.
+Agent Skills I use for software engineering work with coding agents: testing, design direction, session handoffs and package audits. The Skills section lists the ones I wrote. The rest of this page is a curated list of other people's skills and the workflows that combine them.
+
+## Install
+
+Each skill is a folder with a `SKILL.md`, plus `references/` or `scripts/` where it needs them. Copy the folders you want into your agent's skills directory, for example `~/.claude/skills/` for Claude Code in every project, or `.claude/skills/` inside one project. The `agents/openai.yaml` file in each folder adds a display name and default prompt for Codex.
 
 ## Skills
 
@@ -21,7 +25,7 @@ A curated list of skills I've found useful, interesting, or worth keeping around
 
 - [`unslop`](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md): Part of [`pstack`](https://github.com/cursor/plugins/tree/main/pstack). Edit text to remove AI patterns.
 - [`antislop-copywriting`](https://github.com/miqdadbadjuber/anti-slop/blob/main/skills/antislop-copywriting/SKILL.md): Part of [`anti-slop`](https://github.com/miqdadbadjuber/anti-slop) and must be used with [`antislop`](https://github.com/miqdadbadjuber/anti-slop/blob/main/antislop.md) base skill. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns.
-- [`content-and-copy`](https://github.com/rampstackco/claude-skills/blob/main/dist/pi/.agents/skills/content-and-copy/SKILL.md) and [`brand-voice`](https://github.com/rampstackco/claude-skills/blob/main/dist/pi/.agents/skills/brand-voice/SKILL.md): Write or edit website copy, blog content, and editorial pieces with attention to voice, structure, and goal. Use a voice definition created with `brand-voice` or if you already have copy samples with the voice you want to mantain, use [`ECC's brand-voice`](https://github.com/affaan-m/ECC/blob/main/skills/brand-voice/SKILL.md) instead.
+- [`content-and-copy`](https://github.com/rampstackco/claude-skills/blob/main/dist/pi/.agents/skills/content-and-copy/SKILL.md) and [`brand-voice`](https://github.com/rampstackco/claude-skills/blob/main/dist/pi/.agents/skills/brand-voice/SKILL.md): Write or edit website copy, blog content, and editorial pieces with attention to voice, structure, and goal. Use a voice definition created with `brand-voice` or if you already have copy samples with the voice you want to maintain, use [`ECC's brand-voice`](https://github.com/affaan-m/ECC/blob/main/skills/brand-voice/SKILL.md) instead.
 - [`writing-style-and-tone`](https://github.com/social-media-skills/skills/blob/main/skills/writing-style-and-tone/SKILL.md) from [`social-media-skills`](https://github.com/social-media-skills/skills)
 - [`sentry-blog-writing-guide`](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/blog-writing-guide/SKILL.md): Every Sentry blog post should be something a senior engineer would share in their team's Slack, or reference in a technical decision. Its target voice is essentially a technically strong developer explaining something to another developer, with permission for irreverence and restrained humor. It explicitly supports engineering deep-dives, product announcements, and technical storytelling.
 - [`devlog`](https://github.com/lordshashank/devlog): DevLog reads your coding session transcripts, selects sessions relevant to a topic, and produces a developer blog post about the human-agent collaboration. It can also publish the blog directly to online platforms like Hashnode.
@@ -104,3 +108,7 @@ Outside Cursor, change the `.cursor/skills/` path in both verification skills fi
 - **Website copy:** `content-and-copy` with `brand-voice`.
 - **Final pass on any prose:** `unslop` or `antislop-copywriting`.
 - **Launch:** `brag`.
+
+## License
+
+[MIT](./LICENSE). `engineering-principles` adapts principles from pstack, also MIT; see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
